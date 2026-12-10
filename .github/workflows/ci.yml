@@ -10,4 +10,5 @@ jobs:
     steps:
       - name: Exemple
         run: echo "My CI"
-    
+      - name: Show-ip
+        run: ip a
