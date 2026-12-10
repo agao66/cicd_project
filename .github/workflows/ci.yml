@@ -14,7 +14,7 @@ jobs:
         run: ip a
 
   test_api:
-    run-on: ubuntu-slim
+    runs-on: ubuntu-slim
     steps:
       - name: "Test api endpoint"
         run: node test.js
