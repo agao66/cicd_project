@@ -12,3 +12,9 @@ jobs:
         run: echo "My CI"
       - name: Show-ip
         run: ip a
+
+test_api:
+  run-on: ubuntu-slim
+  steps:
+    - name: "Test api endpoint"
+      run: node test.js
