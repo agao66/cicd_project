@@ -5,7 +5,7 @@ on:
 #jobs
 
 jobs:
-  Exemple_job: 
+  exemple_job: 
     runs-on: ubuntu:slim
     steps:
       - name: Exemple
