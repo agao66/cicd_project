@@ -18,8 +18,15 @@ jobs:
     steps:
     #recuperer le projet dans le runner
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+
       - name: "Test api endpoint"
         run: node test.js
+      - name: "Test api endpoint"
+        run: |
+          node app.js &
+          sleep 2
+          node test.js
   build_docker_image:
     runs-on: ubuntu-latest
     steps:
@@ -38,4 +45,4 @@ jobs:
           password: ${{secrets.DOCKER_HUB_PASSWORD}}
 
       - name: 4.Pousser l'image sur docker hub
-        run: docker push roi66api:v1
+        run: docker push roi66/api:v1
