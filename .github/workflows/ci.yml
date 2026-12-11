@@ -24,9 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Vérifié la validité du dockerfile
+
+      - name: 1.Vérifié la validité du dockerfile
         run: docker build --check .
-      - name: Construire l'image docker
+
+      - name: 2.Construire l'image docker
         run: docker build -t test:v1 .
-      - name: Pousser l'image sur docker hub
-      - run: docker push test:v1
+
+      - name: 3.Pousser l'image sur docker hub
+        run: docker push test:v1
