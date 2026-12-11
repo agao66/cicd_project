@@ -2,11 +2,9 @@ on:
   push:
     branches: ['main']
 
-#jobs
-
 jobs:
   exemple_job: 
-    runs-on: ubuntu:slim
+    runs-on: ubuntu-latest
     steps:
       - name: Exemple
         run: echo "My CI"
@@ -14,35 +12,37 @@ jobs:
         run: ip a
 
   test_api:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
-    #recuperer le projet dans le runner
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-
-      - name: "Test api endpoint"
-        run: node test.js
+        with:
+          node-version: '20'
+      - name: Installer les dépendances
+        run: npm install
       - name: "Test api endpoint"
         run: |
           node app.js &
           sleep 2
           node test.js
+
   build_docker_image:
+    needs: test_api
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: 1.Vérifié la validité du dockerfile
+      - name: 1. Vérifier la validité du dockerfile
         run: docker build --check .
 
-      - name: 2.Construire l'image docker
-        run: docker build -t test:v1 .
+      - name: 2. Construire l'image docker
+        run: docker build -t roi66/api:v1 .
 
-      - name: 3.Login to docker hub
-        uses: docker/login-action@v4
+      - name: 3. Login to docker hub
+        uses: docker/login-action@v3
         with:
-          username: ${{secrets.DOCKER_HUB_USERNAME}}
-          password: ${{secrets.DOCKER_HUB_PASSWORD}}
+          username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_PASSWORD }}
 
-      - name: 4.Pousser l'image sur docker hub
+      - name: 4. Pousser l'image sur docker hub
         run: docker push roi66/api:v1
