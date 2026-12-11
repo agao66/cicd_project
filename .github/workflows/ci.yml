@@ -38,4 +38,4 @@ jobs:
         password: ${{secrets.DOCKER_HUB_PASSWORD}}
 
       - name: 3.Pousser l'image sur docker hub
-        run: docker push test:v1
+        run: docker push roi66api:v1
